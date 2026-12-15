@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Brief — News Aggregator</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-row">
+      <a class="brand" href="#" id="brand">Brief<span>.</span></a>
+      <form class="search" id="search-form" role="search">
+        <input id="search-input" type="search" placeholder="Search news…" aria-label="Search news" autocomplete="off" minlength="2" maxlength="100" />
+      </form>
+    </div>
+    <nav class="tabs" id="tabs" aria-label="Sections"></nav>
+  </header>
+
+  <div class="banner" id="banner" hidden></div>
+
+  <main class="container">
+    <div class="view-header" id="view-header" hidden>
+      <div>
+        <h1 id="view-title"></h1>
+        <p id="view-subtitle"></p>
+      </div>
+      <button class="btn ghost" id="view-action" hidden></button>
+    </div>
+    <section class="grid" id="grid" aria-live="polite"></section>
+    <div class="status" id="status"></div>
+    <div id="sentinel" aria-hidden="true"></div>
+  </main>
+
+  <dialog class="reader" id="reader" aria-labelledby="reader-title">
+    <article>
+      <button class="close" id="reader-close" aria-label="Close">×</button>
+      <div class="reader-media" id="reader-media"></div>
+      <div class="reader-body">
+        <button class="back" id="reader-back" hidden></button>
+        <div class="meta" id="reader-meta"></div>
+        <h2 id="reader-title"></h2>
+        <p class="byline" id="reader-byline"></p>
+        <div class="reader-text" id="reader-text"></div>
+        <p class="truncated-note" id="reader-truncated" hidden>
+          The news provider only shares an excerpt of this story. Open the original to read it all.
+        </p>
+        <section class="related" aria-labelledby="related-title">
+          <h3 id="related-title">Related coverage</h3>
+          <div class="related-list" id="related-list"></div>
+          <div class="related-status" id="related-status"></div>
+          <div id="related-sentinel" aria-hidden="true"></div>
+        </section>
+      </div>
+      <footer class="reader-actions">
+        <button class="btn" id="btn-history"></button>
+        <button class="btn primary" id="btn-bookmark"></button>
+        <a class="btn ghost" id="btn-original" target="_blank" rel="noopener noreferrer">Read original ↗</a>
+      </footer>
+    </article>
+  </dialog>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
