@@ -15,3 +15,10 @@ disparate schemas into a single unified article card model for the frontend.
 representing reading history and saved article references to ensure persistent access
 
 based on my chatbot understanding, additionally implement two more features
+
+The Vibe Check: Introduce a "Summarization Engine." Add a "Summarize" button to the article
+card. On click, the backend must simulate an AI request to condense the article text into a
+3-bullet point summary, which then expands the card to display the summary instead of the
+full content.
+Additionally, suggest and include two extra features that are not listed above, based on your
+understanding of chatbot capabilities.

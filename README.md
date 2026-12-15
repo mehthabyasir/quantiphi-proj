@@ -17,6 +17,22 @@ cp .env.example .env          # add NEWSAPI_KEY and/or GNEWS_KEY
 
 Tests: `.venv/bin/python -m pytest -q`
 
+## Tech stack
+| Layer | Tools |
+|---|---|
+| Backend | Python 3.11, FastAPI, Uvicorn, httpx (async calls to the news APIs), Pydantic (the unified `Article` model) |
+| Database | MongoDB via PyMongo; `mongomock` as an in-memory fallback and in tests |
+| Frontend | Plain HTML, CSS and JavaScript (no framework or build step), served by FastAPI |
+| News sources | NewsAPI.org, GNews.io |
+| Tests | pytest with FastAPI's TestClient |
+
+## How AI tools were used
+This project was built with **Claude Code** (Anthropic's AI coding assistant) as a pair programmer.
+- **The developer** provided the problem statement and chose which features to build, including the hybrid "related coverage" approach. They also supplied the API keys, ran the app, and reviewed the results.
+- **The AI** wrote most of the code and tests, proposed the two extra features (For You and cross-source search), and tested the code against the live NewsAPI and GNews APIs. Problems found that way were fixed: GNews's rate limit, API keys appearing in logs, and the summary quality issues.
+
+All code was reviewed and run locally before committing.
+
 ## Features
 
 ### Required

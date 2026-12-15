@@ -1,4 +1,14 @@
+# Python
 .venv/
 __pycache__/
-.env
+*.py[cod]
 .pytest_cache/
+
+# Secrets: keep only the template
+.env
+.env.*
+!.env.example
+
+# OS / logs
+.DS_Store
+*.log
