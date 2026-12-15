@@ -2,25 +2,75 @@
 
 A personalized news reader that pulls from NewsAPI and GNews, normalizes both into one article card model, and stores per-user reading history and bookmarks in MongoDB.
 
-## Run it
+## Quick start
 
+**Requirements:** Python 3.9 or newer (tested on 3.9 and 3.11) and git. Check your version with `python3 --version` (on Windows: `python --version`).
+
+The app runs **with no API keys and no MongoDB**. It uses built-in demo articles and an in-memory store, and shows a banner saying so. Keys and MongoDB are optional upgrades (see below).
+
+### macOS / Linux
 ```bash
+git clone https://github.com/mehthabyasir/quantiphi-proj.git
+cd quantiphi-proj
 python3 -m venv .venv
 .venv/bin/pip install -r requirements.txt
-cp .env.example .env          # add NEWSAPI_KEY and/or GNEWS_KEY
+cp .env.example .env
 .venv/bin/uvicorn backend.main:app --port 8077
-# open http://localhost:8077
 ```
 
-- **No API keys?** The app serves built-in demo articles and shows a banner saying so.
-- **No MongoDB?** It falls back to an in-memory store (via `mongomock`) and shows a banner. Bookmarks and history then last only until the server restarts. Start MongoDB locally (`brew services start mongodb-community`) or set `MONGO_URI` to an Atlas URI for real persistence.
+### Windows (PowerShell)
+```powershell
+git clone https://github.com/mehthabyasir/quantiphi-proj.git
+cd quantiphi-proj
+python -m venv .venv
+.venv\Scripts\pip install -r requirements.txt
+copy .env.example .env
+.venv\Scripts\uvicorn backend.main:app --port 8077
+```
 
-Tests: `.venv/bin/python -m pytest -q`
+### What you should see
+The terminal prints something like:
+```
+WARNING app: No NEWSAPI_KEY or GNEWS_KEY set: serving demo articles.
+WARNING db: MongoDB unreachable at mongodb://localhost:27017 (ServerSelectionTimeoutError). Using in-memory store; data will not persist.
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://127.0.0.1:8077 (Press CTRL+C to quit)
+```
+The two `WARNING` lines are expected without keys or MongoDB. Open **http://localhost:8077** in a browser to see the news feed. Stop the server with `Ctrl+C`.
+
+### Run the tests
+```bash
+.venv/bin/python -m pytest -q        # Windows: .venv\Scripts\python -m pytest -q
+```
+Expected: `11 passed`. The tests need no keys, no MongoDB and no internet.
+
+### Optional: live news (API keys)
+Both services are free:
+- **NewsAPI:** sign up at https://newsapi.org/register. The key is shown on https://newsapi.org/account.
+- **GNews:** sign up at https://gnews.io. The key is shown on https://gnews.io/dashboard.
+
+Open `.env` and paste each key after the `=` sign, with no quotes, for example `NEWSAPI_KEY=abc123...`. You can set one or both. Restart the server and the demo banner disappears. Never commit `.env`; it's already in `.gitignore`.
+
+### Optional: MongoDB (keep history and bookmarks across restarts)
+Without MongoDB the app still works, but bookmarks and history are lost when the server stops. Pick one way to run MongoDB:
+- **Docker:** `docker run -d --name mongo -p 27017:27017 mongo`
+- **Homebrew (macOS):** `brew tap mongodb/brew && brew install mongodb-community && brew services start mongodb-community`
+- **MongoDB Atlas (cloud, free tier):** set `MONGO_URI=` in `.env` to your connection string.
+
+Then restart the server. The `MongoDB unreachable` warning should be gone.
+
+### Troubleshooting
+| Problem | Fix |
+|---|---|
+| `address already in use` | Another program is using port 8077. Add `--port 8080` and open http://localhost:8080 instead. |
+| `python3: command not found` (Windows) | Use `python` instead of `python3`. |
+| Page shows "Could not load news" with keys set | Check the keys in `.env`. NewsAPI's free plan only works from `localhost`. |
+| Page looks outdated after pulling changes | Hard-refresh the browser (Cmd/Ctrl + Shift + R). |
 
 ## Tech stack
 | Layer | Tools |
 |---|---|
-| Backend | Python 3.11, FastAPI, Uvicorn, httpx (async calls to the news APIs), Pydantic (the unified `Article` model) |
+| Backend | Python 3.9+, FastAPI, Uvicorn, httpx (async calls to the news APIs), Pydantic (the unified `Article` model) |
 | Database | MongoDB via PyMongo; `mongomock` as an in-memory fallback and in tests |
 | Frontend | Plain HTML, CSS and JavaScript (no framework or build step), served by FastAPI |
 | News sources | NewsAPI.org, GNews.io |

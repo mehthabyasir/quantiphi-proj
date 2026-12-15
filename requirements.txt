@@ -1,7 +1,10 @@
-fastapi>=0.110
-uvicorn[standard]>=0.29
-httpx>=0.27
-pymongo>=4.6
-mongomock>=4.1
-python-dotenv>=1.0
-pytest>=8.0
+# Ranges rather than exact pins so pip can pick versions that match your Python.
+# Tested with Python 3.9 (fastapi 0.128, pymongo 4.18) and Python 3.11 (fastapi 0.168, pymongo 4.20).
+fastapi>=0.110,<1
+uvicorn[standard]>=0.29,<1
+httpx>=0.27,<1
+pydantic>=2.5,<3
+pymongo>=4.6,<5
+mongomock>=4.1,<5
+python-dotenv>=1.0,<2
+pytest>=8.0,<10
